@@ -9,11 +9,7 @@ const schemaRoot = fileURLToPath(new URL("../schemas/", import.meta.url));
 const ajv = new Ajv({ allErrors: true, strict: false });
 addFormats(ajv);
 const readJson = path => JSON.parse(readFileSync(path, "utf8"));
-const schemas = {
-  entity: ajv.compile(readJson(join(schemaRoot, "entity.schema.json"))),
-  relation: ajv.compile(readJson(join(schemaRoot, "relation.schema.json"))),
-  source: ajv.compile(readJson(join(schemaRoot, "source.schema.json")))
-};
+const schemas = Object.fromEntries(["person","group","label","work","track","event","place","relation","source"].map(type => [type, ajv.compile(readJson(join(schemaRoot, type+".schema.json")))]));
 const files = readdirSync(root).filter(name => name.endsWith(".json"));
 const datasets = new Map(), ids = new Map();
 let errors = 0;
@@ -26,8 +22,9 @@ for (const file of files) {
   const name = file.replace(".json", "");
   datasets.set(name, data.records);
   for (const record of data.records) {
-    const validator = name === "sources" ? schemas.source : name === "relations" ? schemas.relation : schemas.entity;
-    if (!validator(record)) fail(`Schema error in ${file}: ${ajv.errorsText(validator.errors)}`);
+    const schemaKey = name === "sources" ? "source" : name === "relations" ? "relation" : record.type;
+    const validate = schemas[schemaKey];
+    if (!validate || !validate(record)) fail(`Schema error in ${file}: ${ajv.errorsText(validate?.errors)}`);
     if (!record.id || ids.has(record.id)) fail(`Missing or duplicate ID in ${file}: ${record.id}`);
     else ids.set(record.id, name);
   }
