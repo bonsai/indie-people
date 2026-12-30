@@ -9,6 +9,7 @@ const schemaRoot = fileURLToPath(new URL("../schemas/", import.meta.url));
 const ajv = new Ajv({ allErrors: true, strict: false });
 addFormats(ajv);
 const readJson = path => JSON.parse(readFileSync(path, "utf8"));
+ajv.addSchema(readJson(join(schemaRoot, "entity.schema.json")));
 const schemas = Object.fromEntries(["person","group","label","work","track","event","place","relation","source"].map(type => [type, ajv.compile(readJson(join(schemaRoot, type+".schema.json")))]));
 const files = readdirSync(root).filter(name => name.endsWith(".json"));
 const datasets = new Map(), ids = new Map();
