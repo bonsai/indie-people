@@ -1,0 +1,22 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://indie-people.example/schemas/track.schema.json",
+  "title": "indie-people track",
+  "allOf": [
+    {
+      "$ref": "./entity.schema.json"
+    },
+    {
+      "type": "object",
+      "properties": {
+        "type": {
+          "const": "track"
+        },
+        "id": {
+          "type": "string",
+          "pattern": "^trk_[a-zA-Z0-9_-]+$"
+        }
+      }
+    }
+  ]
+}
