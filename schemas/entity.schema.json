@@ -1,0 +1,17 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://indie-people.example/schemas/entity.schema.json",
+  "title": "indie-people entity",
+  "type": "object",
+  "required": ["id", "type", "name", "aliases", "source_ids"],
+  "properties": {
+    "id": { "type": "string", "pattern": "^(per|grp|lbl|wrk|trk|evt|plc)_[a-zA-Z0-9_-]+$" },
+    "type": { "enum": ["person", "group", "label", "work", "track", "event", "place"] },
+    "name": { "type": "string", "minLength": 1 },
+    "aliases": { "type": "array", "items": { "type": "string" } },
+    "description": { "type": "string" },
+    "active_period": { "type": "string" },
+    "source_ids": { "type": "array", "items": { "type": "string", "pattern": "^src_[a-zA-Z0-9_-]+$" } }
+  },
+  "additionalProperties": false
+}
