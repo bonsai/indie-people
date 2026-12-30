@@ -1,0 +1,13 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://indie-people.example/schemas/envelope.schema.json",
+  "title": "indie-people dataset envelope",
+  "type": "object",
+  "required": ["schema_version", "updated_at", "records"],
+  "properties": {
+    "schema_version": { "type": "string", "const": "1.0.0" },
+    "updated_at": { "type": "string", "format": "date" },
+    "records": { "type": "array" }
+  },
+  "additionalProperties": false
+}
