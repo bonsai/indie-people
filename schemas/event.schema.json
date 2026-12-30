@@ -1,0 +1,22 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://indie-people.example/schemas/event.schema.json",
+  "title": "indie-people event",
+  "allOf": [
+    {
+      "$ref": "./entity.schema.json"
+    },
+    {
+      "type": "object",
+      "properties": {
+        "type": {
+          "const": "event"
+        },
+        "id": {
+          "type": "string",
+          "pattern": "^evt_[a-zA-Z0-9_-]+$"
+        }
+      }
+    }
+  ]
+}

@@ -1,0 +1,12 @@
+{
+  "schema_version": "1.0.0",
+  "updated_at": "2026-12-30",
+  "records": [
+    {
+      "id": "src_demo_001",
+      "title": "UI fixture — fictional sample",
+      "source_type": "fixture",
+      "accessed_at": "2026-12-30"
+    }
+  ]
+}

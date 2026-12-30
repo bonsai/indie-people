@@ -1,0 +1,20 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://indie-people.example/schemas/relation.schema.json",
+  "title": "indie-people relation",
+  "type": "object",
+  "required": ["id", "from", "to", "type", "source_ids", "evidence_status", "review_status"],
+  "properties": {
+    "id": { "type": "string", "pattern": "^rel_[a-zA-Z0-9_-]+$" },
+    "from": { "$ref": "#/$defs/ref" }, "to": { "$ref": "#/$defs/ref" },
+    "type": { "type": "string", "minLength": 1 }, "role": { "type": "string" },
+    "valid_from": { "type": "string" }, "valid_to": { "type": "string" },
+    "source_ids": { "type": "array", "minItems": 1, "items": { "type": "string", "pattern": "^src_[a-zA-Z0-9_-]+$" } },
+    "evidence_status": { "enum": ["documented", "corroborated", "reported", "inferred", "disputed", "unknown"] },
+    "review_status": { "enum": ["candidate", "needs_review", "approved", "rejected", "superseded"] }
+  },
+  "$defs": { "ref": { "type": "object", "required": ["type", "id"], "properties": {
+    "type": { "enum": ["person", "group", "label", "work", "track", "event", "place"] }, "id": { "type": "string" }
+  }, "additionalProperties": false } },
+  "additionalProperties": false
+}

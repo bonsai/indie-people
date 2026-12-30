@@ -1,0 +1,15 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://indie-people.example/schemas/source.schema.json",
+  "title": "indie-people source",
+  "type": "object",
+  "required": ["id", "title", "source_type", "accessed_at"],
+  "properties": {
+    "id": { "type": "string", "pattern": "^src_[a-zA-Z0-9_-]+$" },
+    "title": { "type": "string", "minLength": 1 },
+    "url": { "type": "string", "format": "uri" },
+    "publisher": { "type": "string" }, "source_type": { "type": "string" },
+    "published_at": { "type": "string" }, "accessed_at": { "type": "string", "format": "date" }
+  },
+  "additionalProperties": false
+}
